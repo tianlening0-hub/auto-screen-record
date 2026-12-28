@@ -85,14 +85,22 @@ def run_web_recording(
             page = ctx.new_page()
             close_browser = False
         else:
-            browser = p.chromium.launch(
-                channel="chrome",
-                headless=not headed,
-                args=[
-                    "--disable-blink-features=AutomationControlled",
-                    "--force-device-scale-factor=" + str(dpr),
-                ],
-            )
+            launch_args = [
+                "--disable-blink-features=AutomationControlled",
+                "--force-device-scale-factor=" + str(dpr),
+            ]
+            try:
+                browser = p.chromium.launch(
+                    channel="chrome",
+                    headless=not headed,
+                    args=launch_args,
+                )
+            except Exception:
+                # Fallback to Playwright's bundled Chromium when Google Chrome is not installed
+                browser = p.chromium.launch(
+                    headless=not headed,
+                    args=launch_args,
+                )
             ctx = browser.new_context(
                 viewport={"width": vw, "height": vh},
                 device_scale_factor=dpr,

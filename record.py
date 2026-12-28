@@ -24,8 +24,10 @@ ROOT_DIR = Path(__file__).resolve().parent
 SFX_DIR = ROOT_DIR / "sfx"
 
 # Auto-reexec inside local .venv if system python lacks required packages
-_VENV_PY = ROOT_DIR / ".venv" / "bin" / "python"
-if _VENV_PY.exists() and Path(sys.executable).resolve() != _VENV_PY.resolve():
+# Compare sys.prefix (NOT sys.executable.resolve(), because macOS .venv/bin/python is a symlink to system python3!)
+_VENV_DIR = ROOT_DIR / ".venv"
+_VENV_PY = _VENV_DIR / "bin" / "python"
+if _VENV_PY.exists() and Path(sys.prefix).resolve() != _VENV_DIR.resolve():
     try:
         import cv2, numpy, PIL, playwright, scipy  # noqa: F401
     except ImportError:
