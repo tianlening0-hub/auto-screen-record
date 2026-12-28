@@ -16,11 +16,20 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import sys
 from pathlib import Path
 
 ROOT_DIR = Path(__file__).resolve().parent
 SFX_DIR = ROOT_DIR / "sfx"
+
+# Auto-reexec inside local .venv if system python lacks required packages
+_VENV_PY = ROOT_DIR / ".venv" / "bin" / "python"
+if _VENV_PY.exists() and Path(sys.executable).resolve() != _VENV_PY.resolve():
+    try:
+        import cv2, numpy, PIL, playwright, scipy  # noqa: F401
+    except ImportError:
+        os.execv(str(_VENV_PY), [str(_VENV_PY), *sys.argv])
 
 from engine.compositor import polish_existing_video
 from engine.desktop_capture import run_desktop_recording
