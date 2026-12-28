@@ -1,0 +1,24 @@
+name: Cold-Start Smoke Test (macOS)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  macos-cold-start:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: brew install ffmpeg
+
+      - name: Install into fresh .venv
+        run: bash install.sh
+
+      - name: Verify bare system python3 auto-reexecs and loads cv2/scipy/playwright
+        run: |
+          python3 record.py --help
+          .venv/bin/python -c "import cv2, scipy, playwright; from engine import web_capture; print('ALL_IMPORTS_OK')"
