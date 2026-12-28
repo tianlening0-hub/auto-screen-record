@@ -1,0 +1,52 @@
+{
+  "url": "examples/demo_app.html",
+  "viewport": {
+    "width": 1280,
+    "height": 960
+  },
+  "aspect": "4:3",
+  "theme": "editorial",
+  "fps": 30,
+  "auto_zoom": true,
+  "click_zoom": 1.65,
+  "type_zoom": 1.85,
+  "trim_idle": true,
+  "enable_sfx": true,
+  "actions": [
+    {
+      "type": "wait",
+      "seconds": 0.45
+    },
+    {
+      "type": "type",
+      "selector": "#prompt-input",
+      "text": "自动放大、大光标、带机械键盘声",
+      "delay_ms": 85,
+      "after_wait": 0.45
+    },
+    {
+      "type": "click",
+      "selector": "#run-btn",
+      "zoom": 1.75,
+      "zoom_hold": 0.9,
+      "after_wait": 0.55
+    },
+    {
+      "type": "click",
+      "selector": "#card-2",
+      "zoom": 1.65,
+      "zoom_hold": 0.9,
+      "after_wait": 0.55
+    },
+    {
+      "type": "zoom",
+      "selector": "#result-box",
+      "scale": 1.65,
+      "seconds": 1.4
+    },
+    {
+      "type": "wait",
+      "seconds": 0.4
+    }
+  ]
+}
